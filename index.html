@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Surat Kejutan</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- BACKGROUND -->
+    <div class="bg"></div>
+
+    <!-- FLOAT -->
+    <span class="float h1">♡</span>
+    <span class="float h2">♡</span>
+    <span class="float h3">♡</span>
+
+    <span class="float s1">✦</span>
+    <span class="float s2">✦</span>
+    <span class="float s3">✦</span>
+
+    <div class="container">
+
+        <!-- SLIDE 1 -->
+        <div class="slide active" id="slide1">
+
+            <!-- PAPER IMAGE -->
+            <img src="paper.png" class="paper">
+
+            <div class="content">
+
+                <h2>Untuk Kamu Sayang,</h2>
+
+                <p>
+                    Coba Klik Tombolnya Sayang!
+                </p>
+
+                <button onclick="nextSlide()">
+                    Selanjutnya
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="slide" id="slide2">
+
+            <!-- PAPER IMAGE -->
+            <img src="paper.png" class="paper">
+
+            <div class="content2">
+
+                <div class="photo-box">
+
+                    <img src="cokelatt.jpg" class="photo">
+
+                    <div class="stiker">
+                        <img src="wle.jpg" class="sticker-wle">
+
+                    </div>
+
+                </div>
+
+                <h3>
+                    cokelatnya nge cokelat banget ya sayang!
+                </h3>
+
+                <button onclick="backSlide()" class="back-btn">
+                    Kembali
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

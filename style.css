@@ -1,0 +1,263 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #dce7f2;
+    font-family: sans-serif;
+    position: relative;
+}
+
+
+/* BACKGROUND */
+
+.bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, #ffffff90 1px, transparent 1px);
+    background-size: 45px 45px;
+}
+
+
+/* FLOAT */
+
+.float {
+    position: absolute;
+    color: #c4a186;
+    animation: float 4s infinite ease-in-out;
+}
+
+.h1 {
+    top: 100px;
+    left: 300px;
+    font-size: 28px;
+}
+
+.h2 {
+    top: 170px;
+    right: 300px;
+    font-size: 24px;
+}
+
+.h3 {
+    bottom: 140px;
+    left: 260px;
+    font-size: 24px;
+}
+
+.s1 {
+    top: 120px;
+    right: 450px;
+}
+
+.s2 {
+    bottom: 170px;
+    right: 270px;
+}
+
+.s3 {
+    top: 250px;
+    left: 240px;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+
+/* CONTAINER */
+
+.container {
+    width: 420px;
+    height: 560px;
+    position: relative;
+}
+
+
+/* SLIDE */
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(100px);
+    transition: 1s;
+}
+
+.slide.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+
+/* PAPER */
+
+.paper {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.2));
+    opacity: 0.8;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+}
+
+
+/* CONTENT 1 */
+
+.content {
+    position: absolute;
+    width: 100%;
+    top: 170px;
+    left: 0;
+    text-align: center;
+    z-index: 5;
+}
+
+.content h2 {
+    color: #4d7da7;
+    font-size: 34px;
+    margin-bottom: 25px;
+}
+
+.content p {
+    color: #666;
+    font-size: 20px;
+    margin-bottom: 35px;
+}
+
+
+/* BUTTON */
+
+button {
+    border: none;
+    background: #4c91f1;
+    color: white;
+    padding: 14px 34px;
+    border-radius: 12px;
+    font-size: 17px;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(76, 145, 241, 0.3);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+
+/* SLIDE 2 - HASIL ML */
+
+.content2 {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 5;
+    padding-top: 20px;
+}
+
+.photo-box {
+    position: relative;
+    /* Ini wajib agar sticker-wle terkunci di sini */
+    width: 320px;
+    margin-bottom: 20px;
+}
+
+.photo {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+    border: 5px solid white;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+
+/* STICKER WLE (Pojok kanan bawah) */
+
+.sticker-wle {
+    position: absolute;
+    width: 90px;
+    /* Atur ukuran stiker */
+    bottom: -15px;
+    /* Jarak dari bawah foto */
+    right: -20px;
+    /* Jarak dari kanan foto */
+    z-index: 10;
+    transform: rotate(10deg);
+    filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.2));
+}
+
+.content2 h3 {
+    margin-bottom: 15px;
+    font-size: 20px;
+    color: #555;
+    text-align: center;
+}
+
+.back-btn {
+    margin-top: 10px;
+}
+
+
+/* TAMPILAN KHUSUS HP (Screen lebar maksimal 600px) */
+
+@media (max-width: 600px) {
+    .container {
+        width: 95vw;
+        /* Container akan mengikuti lebar layar HP */
+        height: 85vh;
+        /* Tinggi menyesuaikan layar */
+    }
+    .photo-box {
+        width: 250px;
+        /* Ukuran foto diperkecil agar pas di layar HP */
+    }
+    .sticker-wle {
+        width: 70px;
+        /* Stiker diperkecil agar proporsional */
+        bottom: -10px;
+        right: -15px;
+    }
+    .content h2 {
+        font-size: 24px;
+        /* Teks dikecilkan supaya tidak kepotong */
+    }
+    .content p {
+        font-size: 16px;
+    }
+    .content2 h3 {
+        font-size: 18px;
+    }
+    button {
+        padding: 12px 24px;
+        font-size: 15px;
+    }
+}
